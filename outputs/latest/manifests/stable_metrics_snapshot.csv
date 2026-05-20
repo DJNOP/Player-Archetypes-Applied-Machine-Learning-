@@ -1,0 +1,4 @@
+metric,value,source,expected
+wyscout_final_player_rows,1971.0,data/processed/wyscout/player_final_archetypes_labeled_wyscout.csv,1971.0
+frozen_outfield_archetypes,18.0,data/processed/wyscout/player_final_archetypes_labeled_wyscout.csv,18.0
+stable_rf_logo_r2,0.474359438423234,outputs/final_report/tables/team_success_robustness_model_results.csv,0.474359

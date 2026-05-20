@@ -1,0 +1,6 @@
+label_strategy,label_count,overlap_pairs_before,overlap_pairs_after,plot
+fallback_offset_repulsion,9,1,0,slide06_named_player_archetypes
+fallback_offset_repulsion,14,6,0,slide07_frozen_archetypes_named_snapshots
+numbered_points_side_legend,18,0,0,slide09_representative_archetypes
+fallback_offset_repulsion,7,1,0,slide15_predicted_vs_actual_team_success
+fallback_offset_repulsion,8,4,0,slide18_statsbomb_validation

@@ -1,0 +1,38 @@
+from pathlib import Path
+
+
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+
+DATA_DIR = PROJECT_ROOT / "data"
+RAW_DATA_DIR = DATA_DIR / "raw" / "statsbomb_open_data"
+EXTERNAL_DATA_DIR = DATA_DIR / "external"
+WYSCOUT_EXTERNAL_DIR = EXTERNAL_DATA_DIR / "wyscout"
+FBREF_EXTERNAL_DIR = EXTERNAL_DATA_DIR / "fbref"
+WYSCOUT_RAW_DIR = DATA_DIR / "raw" / "wyscout"
+FBREF_RAW_DIR = DATA_DIR / "raw" / "fbref"
+PROCESSED_DATA_DIR = DATA_DIR / "processed"
+WYSCOUT_PROCESSED_DATA_DIR = PROCESSED_DATA_DIR / "wyscout"
+FBREF_PROCESSED_DATA_DIR = PROCESSED_DATA_DIR / "fbref"
+OUTPUTS_DIR = PROJECT_ROOT / "outputs"
+FIGURES_DIR = OUTPUTS_DIR / "figures"
+TABLES_DIR = OUTPUTS_DIR / "tables"
+LATEST_OUTPUTS_DIR = OUTPUTS_DIR / "latest"
+LATEST_TABLES_DIR = LATEST_OUTPUTS_DIR / "tables"
+LATEST_FIGURES_DIR = LATEST_OUTPUTS_DIR / "figures"
+LATEST_REPORTS_DIR = LATEST_OUTPUTS_DIR / "reports"
+ARCHIVE_OUTPUTS_DIR = OUTPUTS_DIR / "archive"
+DOCS_DIR = PROJECT_ROOT / "docs"
+
+COMPETITION_NAME = "FIFA World Cup"
+SEASON_NAME = "2022"
+
+# Small default so the first run is quick and reviewable.
+DEFAULT_MAX_MATCHES = 5
+
+PLAYER_MATCH_FEATURES_PATH = PROCESSED_DATA_DIR / "player_match_features.csv"
+PLAYER_FEATURES_PATH = PROCESSED_DATA_DIR / "player_features.csv"
+WYSCOUT_PLAYERS_PATH = EXTERNAL_DATA_DIR / "wyscout_players.json"
+WYSCOUT_PUBLIC_PLAYERS_PATH = WYSCOUT_EXTERNAL_DIR / "players.json"
+WYSCOUT_PLAYER_FEATURES_PATH = WYSCOUT_PROCESSED_DATA_DIR / "player_features_wyscout.csv"
+WYSCOUT_EVENT_COUNTS_PATH = WYSCOUT_PROCESSED_DATA_DIR / "player_event_counts_wyscout.csv"
+FBREF_PLAYER_SEASON_FEATURES_PATH = FBREF_PROCESSED_DATA_DIR / "player_season_features_fbref_big5.csv"

@@ -1,0 +1,19 @@
+archetype,role_group,role_tag
+Creative inside forward,attacker,ATT
+Creative shooting forward,attacker,ATT
+Duel-heavy target striker,attacker,ATT
+Duel-heavy wide forward,attacker,ATT
+High-pressure shooting forward,attacker,ATT
+Shot-heavy central finisher,attacker,ATT
+Ball-winning wide defender,defender,DEF
+Conservative long-ball fullback,defender,DEF
+Crossing chance-creation fullback,defender,DEF
+Long-ball aerial stopper,defender,DEF
+Possession fullback,defender,DEF
+Secure possession centre back,defender,DEF
+Advanced creative midfielder,midfielder,MID
+Ball-winning holding midfielder,midfielder,MID
+Combative box-to-box midfielder,midfielder,MID
+Defensive possession midfielder,midfielder,MID
+High-volume possession progressor,midfielder,MID
+Wide crossing midfielder,midfielder,MID

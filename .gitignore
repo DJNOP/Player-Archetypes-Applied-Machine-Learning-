@@ -1,0 +1,83 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+local_archive/
+
+# Raw / large data
+data/raw/
+data/external/
+data/processed/
+
+# Large/experimental outputs
+outputs/archive/
+outputs/pre_github_cleanup/
+docs/pre_github_cleanup/
+outputs/deep_dive/
+outputs/deep_dive_interpretation/
+outputs/deep_feature_learning*/
+outputs/action_value*/
+outputs/counterfactual*/
+outputs/more_data_and_visuals/
+outputs/data_expansion_and_role_validation/
+outputs/open_data_expansion/
+outputs/statsbomb*/
+outputs/value*/
+outputs/report_ready/
+outputs/final_report/
+outputs/full_pipeline_audit/
+outputs/figures/
+outputs/tables/
+outputs/latest/*
+!outputs/latest/README_LATEST.md
+!outputs/latest/manifests/
+!outputs/latest/manifests/**
+
+# Keep clean final plots and selected latest metadata.
+# outputs/final_plots/ is intentionally not ignored.
+# outputs/deliverables/manifests/ may be committed if useful.
+outputs/deliverables/*
+!outputs/deliverables/manifests/
+!outputs/deliverables/manifests/**
+
+# Historical experiment scripts kept locally for reproducibility/tests
+scripts/06*.py
+scripts/07*.py
+scripts/08*.py
+scripts/09*.py
+scripts/11*.py
+scripts/12*.py
+scripts/13*.py
+scripts/14*.py
+
+# Historical experiment docs kept locally, not in the first GitHub commit
+docs/deep_dive*/
+docs/deep_feature*/
+docs/action_value*/
+docs/counterfactual*/
+docs/open_data_expansion/
+docs/value*/
+docs/statsbomb*/
+docs/more_data*/
+docs/data_expansion*/
+
+# System
+.DS_Store
+Thumbs.db
+*.pkl
+*.joblib
+*.parquet
+
+# Local / historical material
+local_archive/
+notebooks/
+tests/historical/
+docs/deliverables/archive_phase155/
+outputs/final_plots/archive/
+outputs/latest/archive_phase155/
+
+# Cleanup/audit local outputs
+outputs/pre_github_cleanup/
+docs/pre_github_cleanup/
