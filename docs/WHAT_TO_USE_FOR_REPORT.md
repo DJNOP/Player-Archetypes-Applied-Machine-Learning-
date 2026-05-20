@@ -1,47 +1,54 @@
-# What To Use For Report
+# What To Use For The Report
 
-## Main Figures
+Use `outputs/final_plots/` as the figure source.
 
-Use the figures in `outputs/deliverables/main_report/figures/`:
+## Figure Folders
 
-- `fig01_pipeline_overview`
-- `fig02_archetype_feature_heatmap`
-- `fig03_archetype_embedding_overview`
-- `fig04_top_bottom_archetype_differences`
-- `fig05_model_performance_vs_baseline`
-- `fig06_predicted_vs_actual_team_success`
-- `fig07_stable_feature_importance`
-- `fig08_squad_template_comparison`
-- `fig09_formation_fit_scores`
-- `fig10_goalkeeper_archetypes`
+- PNG: `outputs/final_plots/png/`
+- PDF: `outputs/final_plots/pdf/`
+- Manifest: `outputs/final_plots/manifest.csv`
 
-## Main Tables
+## Clean Figure Set
 
-Use `outputs/deliverables/main_report/tables/` and `outputs/deliverables/main_report/latex_tables/`:
+Use these 20 final plot names. PNG and PDF versions share the same stems.
 
-- Data source overview
-- Final 18 outfield archetypes
-- Goalkeeper archetypes
-- Team-success model results
-- Robustness/null test summary
-- Stable feature importance
-- Squad template
-- Main results vs appendix experiments
+1. `slide01_data_usage`
+2. `slide02_pipeline`
+3. `slide03_dataset_overview`
+4. `slide04_competition_coverage`
+5. `slide05_role_group_distribution`
+6. `slide06_named_player_archetypes`
+7. `slide07_frozen_archetypes_named_snapshots`
+8. `slide08_archetype_feature_matrix`
+9. `slide09_representative_archetypes`
+10. `slide10_goalkeeper_summary`
+11. `slide11_formation_fit`
+12. `slide12_squad_template_balance`
+13. `slide13_stable_team_composition_features`
+14. `slide14_model_beats_baseline`
+15. `slide15_predicted_vs_actual_team_success`
+16. `slide16_top_bottom_archetype_differences`
+17. `slide17_feature_families`
+18. `slide18_statsbomb_validation`
+19. `slide19_action_value_model_comparison`
+20. `slide20_xt_grid_action_value`
 
-## Appendix Figures And Tables
+## Suggested Report Sections
 
-Use `outputs/deliverables/appendix/` for:
+- Data and pipeline: slides 01-05
+- Player archetypes: slides 06-09
+- Goalkeepers, squad, and tactics: slides 10-12
+- Team-success modelling: slides 13-17
+- Appendix validation/future work: slides 18-20
 
-- Enhanced StatsBomb external validation
-- Action-value/xT extension
-- Granularity and rich-feature future-work summaries
-- Counterfactual team-building and analogue support
-- Value-data infrastructure status
+## Key Tables And Metadata
 
-## Core Result Files
+- `outputs/latest/manifests/stable_metrics_snapshot.csv`
+- `outputs/latest/manifests/latest_curated_manifest.csv`
+- `outputs/deliverables/manifests/deliverables_manifest.csv`
+- `outputs/final_plots/archetype_matrix_role_metadata.csv`
+- `outputs/final_plots/label_placement_report.csv`
 
-Core report-writing docs are copied into `outputs/deliverables/main_report/reports/`.
+## Caveat
 
-## Files To Ignore Unless Debugging
-
-Ignore branch folders under `outputs/deep_*`, `outputs/action_value_*`, `outputs/counterfactual_*`, `outputs/open_data_expansion`, and `outputs/value_*` unless debugging a specific appendix branch. They are inventoried and safely planned for optional archiving.
+The report should describe team-success results as associations, not causal proof. Player labels refer to player-team-season snapshots, not whole-career identities.

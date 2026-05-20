@@ -204,6 +204,30 @@ OPTIONAL_SRC_PATTERNS = [
     "rich_feature_selection",
 ]
 
+OLD_GITHUB_PATH_PATTERNS = [
+    "outputs/report_ready",
+    "outputs/final_report",
+    "outputs/deliverables/main_report",
+    "outputs/deliverables/presentation",
+    "outputs/deliverables/appendix",
+    "outputs/deep_dive",
+    "outputs/action_value",
+    "outputs/counterfactual",
+    "outputs/value",
+    "docs/pre_github_cleanup",
+]
+
+DELIVERABLE_DOC_KEEP_AFTER_GITHUB = {
+    "DATA_USAGE_EXPLANATION.md",
+    "DATA_LINEAGE_TABLE.md",
+    "METHOD_WORDING_SNIPPETS.md",
+    "PRESENTATION_SPEAKING_NOTES.md",
+    "PROJECT_METHOD_RESUME.md",
+    "LATEST_OUTPUT_SELECTION.md",
+    "CLEAN_PLOT_SELECTION.md",
+    "OPTIONAL_VISUAL_ASSETS.md",
+}
+
 
 def timestamp() -> str:
     return datetime.now().strftime("%Y%m%d_%H%M%S")
@@ -852,6 +876,206 @@ def final_git_readiness_after_cleanup() -> pd.DataFrame:
     text += markdown_table(largest, max_rows=30)
     (DOCS_DIR / "FINAL_GIT_READINESS.md").write_text(text, encoding="utf-8")
     return report
+
+
+def audit_github_visible_structure() -> pd.DataFrame:
+    rows: list[dict[str, object]] = []
+    visible_roots = [
+        PROJECT_ROOT / "README.md",
+        PROJECT_ROOT / "AGENTS.md",
+        PROJECT_ROOT / ".gitignore",
+        PROJECT_ROOT / ".gitattributes",
+        PROJECT_ROOT / "src",
+        PROJECT_ROOT / "scripts",
+        PROJECT_ROOT / "tests" / "core",
+        DOCS_DIR,
+        OUTPUTS_DIR / "final_plots",
+        OUTPUTS_DIR / "latest" / "README_LATEST.md",
+        OUTPUTS_DIR / "latest" / "manifests",
+        OUTPUTS_DIR / "deliverables" / "manifests",
+    ]
+    for root in visible_roots:
+        if not root.exists():
+            rows.append({"path": rel(root), "kind": "missing", "file_count": 0, "old_reference_count": 0, "old_references": "", "status": "missing"})
+            continue
+        stats = file_stats(root)
+        old_refs: list[str] = []
+        if root.name in {".gitignore", ".gitattributes"}:
+            files = []
+        elif root.is_dir() and root.name in {"scripts", "src"}:
+            files = [root / "README.md"] if (root / "README.md").exists() else []
+        else:
+            files = [root] if root.is_file() else [p for p in root.rglob("*") if p.is_file() and p.suffix.lower() in {".md", ".py", ".csv", ".txt", ".ini"}]
+        files = [file for file in files if file.name != "GITHUB_STRUCTURE_AUDIT.md" and file.name != "github_visible_structure_audit.csv"]
+        for file in files:
+            try:
+                text = file.read_text(encoding="utf-8", errors="ignore")
+            except OSError:
+                continue
+            found = [pattern for pattern in OLD_GITHUB_PATH_PATTERNS if pattern in text]
+            if found:
+                old_refs.append(f"{rel(file)}: {', '.join(sorted(set(found)))}")
+        rows.append(
+            {
+                "path": rel(root),
+                "kind": "directory" if root.is_dir() else "file",
+                "file_count": stats["file_count"],
+                "old_reference_count": len(old_refs),
+                "old_references": " | ".join(old_refs[:20]),
+                "status": "ok" if not old_refs else "review_references",
+            }
+        )
+    audit = pd.DataFrame(rows)
+    manifest_dir = OUTPUTS_DIR / "latest" / "manifests"
+    manifest_dir.mkdir(parents=True, exist_ok=True)
+    audit.to_csv(manifest_dir / "github_visible_structure_audit.csv", index=False)
+    text = "# GitHub Visible Structure Audit\n\n"
+    text += "This audit checks the slim GitHub-facing tree and flags stale references to old output/test/doc paths.\n\n"
+    text += markdown_table(audit, max_rows=80)
+    (DOCS_DIR / "GITHUB_STRUCTURE_AUDIT.md").write_text(text, encoding="utf-8")
+    return audit
+
+
+def move_post_github_outdated_assets() -> pd.DataFrame:
+    ensure_local_archive_dirs()
+    archive_root = LOCAL_ARCHIVE_DIR / "docs_post_github_cleanup" / timestamp()
+    rows = []
+    deliverables_dir = DOCS_DIR / "deliverables"
+    if deliverables_dir.exists():
+        for item in sorted(deliverables_dir.iterdir()):
+            if item.name in DELIVERABLE_DOC_KEEP_AFTER_GITHUB:
+                rows.append({"source_path": rel(item), "archive_path": "", "moved": False, "reason": "kept as current deliverables guidance"})
+                continue
+            row = move_path(item, archive_root)
+            row["reason"] = "outdated deliverables cleanup/navigation doc"
+            rows.append(row)
+    final_plot_archive = OUTPUTS_DIR / "final_plots" / "archive"
+    if final_plot_archive.exists():
+        archive_plot_root = LOCAL_ARCHIVE_DIR / "final_plots_archive" / timestamp()
+        row = move_path(final_plot_archive, archive_plot_root)
+        row["reason"] = "old final plot archive is local-only"
+        rows.append(row)
+    latest_dir = OUTPUTS_DIR / "latest"
+    if latest_dir.exists():
+        latest_archive_root = LOCAL_ARCHIVE_DIR / "latest_post_github_cleanup" / timestamp()
+        for name in ["figures", "tables", "reports", "presentation", "archive_phase155"]:
+            source = latest_dir / name
+            if source.exists():
+                row = move_path(source, latest_archive_root)
+                row["reason"] = "outputs/latest is metadata-only for GitHub"
+                rows.append(row)
+    deliverables_dir = OUTPUTS_DIR / "deliverables"
+    if deliverables_dir.exists():
+        deliverables_archive_root = LOCAL_ARCHIVE_DIR / "deliverables_post_github_cleanup" / timestamp()
+        for name in ["main_report", "presentation", "appendix", "project_audit"]:
+            source = deliverables_dir / name
+            if source.exists():
+                row = move_path(source, deliverables_archive_root)
+                row["reason"] = "outputs/deliverables is manifest-only for GitHub"
+                rows.append(row)
+    manifest = pd.DataFrame(rows)
+    manifest.to_csv(LOCAL_ARCHIVE_MANIFESTS_DIR / "post_github_cleanup_moved.csv", index=False)
+    refresh_slim_manifests()
+    return manifest
+
+
+def refresh_slim_manifests() -> None:
+    final_manifest = OUTPUTS_DIR / "final_plots" / "manifest.csv"
+    latest_manifest = OUTPUTS_DIR / "latest" / "manifests" / "latest_curated_manifest.csv"
+    deliverables_manifest = OUTPUTS_DIR / "deliverables" / "manifests" / "deliverables_manifest.csv"
+    if final_manifest.exists():
+        final = pd.read_csv(final_manifest)
+        latest_rows = []
+        for _, row in final.iterrows():
+            latest_rows.append(
+                {
+                    "asset_path": row.get("png_path", ""),
+                    "asset_type": "png",
+                    "source_path": row.get("png_path", ""),
+                    "destination_path": row.get("png_path", ""),
+                    "category": row.get("intended_use", "figure"),
+                    "recommended_use": "Use from outputs/final_plots as the current figure package.",
+                    "caption_or_description": row.get("short_description", ""),
+                    "caveat": row.get("caveat", ""),
+                }
+            )
+        pd.DataFrame(latest_rows).to_csv(latest_manifest, index=False)
+        deliverables_rows = [
+            {
+                "asset_path": "outputs/final_plots/manifest.csv",
+                "asset_type": "csv",
+                "source_path": "outputs/final_plots/manifest.csv",
+                "destination_path": "outputs/final_plots/manifest.csv",
+                "category": "final_plots_metadata",
+                "recommended_use": "Primary figure manifest for GitHub-facing project.",
+                "caption_or_description": "Describes the final report and presentation figures.",
+                "caveat": "Figures are prebuilt; raw data and old phase outputs are not included in Git.",
+            },
+            {
+                "asset_path": "outputs/latest/manifests/stable_metrics_snapshot.csv",
+                "asset_type": "csv",
+                "source_path": "outputs/latest/manifests/stable_metrics_snapshot.csv",
+                "destination_path": "outputs/latest/manifests/stable_metrics_snapshot.csv",
+                "category": "stable_metrics_metadata",
+                "recommended_use": "Core regression metric source.",
+                "caption_or_description": "Stores accepted Wyscout row count, archetype count, and RF LOGO R2.",
+                "caveat": "Snapshot only; raw and processed data are local/ignored.",
+            },
+        ]
+        pd.DataFrame(deliverables_rows).to_csv(deliverables_manifest, index=False)
+    metrics_path = OUTPUTS_DIR / "latest" / "manifests" / "stable_metrics_snapshot.csv"
+    if metrics_path.exists():
+        metrics = pd.read_csv(metrics_path)
+        metrics["source"] = metrics["metric"].map(
+            {
+                "wyscout_final_player_rows": "data/processed/wyscout/player_final_archetypes_labeled_wyscout.csv (local ignored data)",
+                "frozen_outfield_archetypes": "data/processed/wyscout/player_final_archetypes_labeled_wyscout.csv (local ignored data)",
+                "stable_rf_logo_r2": "stable accepted metric snapshot from local full-report run",
+            }
+        ).fillna(metrics.get("source", ""))
+        metrics.to_csv(metrics_path, index=False)
+
+
+def post_github_status_report(test_result: str = "Run `python -m pytest -q` for current status.") -> str:
+    moved_path = LOCAL_ARCHIVE_MANIFESTS_DIR / "post_github_cleanup_moved.csv"
+    moved = pd.read_csv(moved_path) if moved_path.exists() else pd.DataFrame()
+    audit_path = OUTPUTS_DIR / "latest" / "manifests" / "github_visible_structure_audit.csv"
+    audit = pd.read_csv(audit_path) if audit_path.exists() else pd.DataFrame()
+    text = "# Post-GitHub Cleanup Report\n\n"
+    text += "The GitHub-facing repository now treats `outputs/final_plots/` as the main figure package. `outputs/latest/` and `outputs/deliverables/manifests/` are metadata-only support folders.\n\n"
+    if not moved.empty:
+        moved_count = int(moved["moved"].sum())
+        if moved_count:
+            text += f"Moved {moved_count} outdated local entries into `local_archive/` on the latest run.\n\n"
+        else:
+            text += "No new entries were moved on the latest run; existing local archive contents are summarized below.\n\n"
+    archive_counts = []
+    for label, path in [
+        ("outdated deliverables docs", LOCAL_ARCHIVE_DIR / "docs_post_github_cleanup"),
+        ("old final plot archives", LOCAL_ARCHIVE_DIR / "final_plots_archive"),
+        ("old latest subfolders", LOCAL_ARCHIVE_DIR / "latest_post_github_cleanup"),
+        ("old deliverables subfolders", LOCAL_ARCHIVE_DIR / "deliverables_post_github_cleanup"),
+    ]:
+        count = len([file for file in path.rglob("*") if file.is_file()]) if path.exists() else 0
+        archive_counts.append({"archive_area": label, "file_count": count})
+    archive_df = pd.DataFrame(archive_counts)
+    text += "## Local Archive Summary\n\n"
+    text += markdown_table(archive_df, max_rows=20)
+    text += "\n\n"
+    if not audit.empty:
+        stale = int(audit["old_reference_count"].sum())
+        text += f"Visible-structure audit rows: {len(audit)}. Stale reference hits: {stale}.\n\n"
+    text += f"Test status: {test_result}\n\n"
+    text += "## Recommended Git Commands\n\n"
+    text += "```bash\n"
+    text += "git add README.md AGENTS.md .gitignore .gitattributes pytest.ini\n"
+    text += "git add src scripts tests/core docs outputs/final_plots outputs/latest/README_LATEST.md outputs/latest/manifests outputs/deliverables/manifests\n"
+    text += "git status --short --ignored\n"
+    text += "git commit -m \"Polish GitHub documentation and slim output structure\"\n"
+    text += "git push\n"
+    text += "```\n"
+    (DOCS_DIR / "POST_GITHUB_CLEANUP_REPORT.md").write_text(text, encoding="utf-8")
+    return text
 
 
 def build_docs_cleanup_plan() -> pd.DataFrame:

@@ -4,37 +4,47 @@ Applied Machine Learning project on football player archetypes, squad compositio
 
 ## Project Question
 
-Can event data be aggregated into interpretable player-role archetypes, and can a team's archetype mix help explain team success?
+Can open football event data be aggregated into interpretable player-role archetypes, and can a team's archetype mix help explain team success?
 
-## Data And Method
+## Data Pipeline
 
-The main source is Wyscout open event data. Raw rows are football actions such as passes, shots, duels, carries, tackles, interceptions, clearances, and crosses. The main ML input is not raw events directly:
+The main source is Wyscout open event data. Raw rows are actions such as passes, shots, duels, carries, tackles, interceptions, clearances, and crosses.
 
-`raw events -> player-team-season snapshots -> frozen player archetypes -> team-season composition -> team-success model`
-
-The stable report method uses:
-
-- 18 frozen Wyscout outfield archetypes
-- 2 goalkeeper archetypes handled separately
-- team-composition modelling with robustness checks
-- appendix validation from StatsBomb, FBref, action-value/xT, and other exploratory branches
-
-The results are associative, not causal, and do not claim that a squad change guarantees better performance.
-
-## Slim Repository Structure
+The modelling pipeline is:
 
 ```text
-src/                    Core Python modules
-scripts/                Reproducible pipeline, plotting, audit, and cleanup scripts
-tests/core/             Default GitHub-ready regression tests
-tests/historical/       Preserved phase tests for local archaeology
-docs/                   Core project documentation
-outputs/final_plots/    Final PNG/PDF/SVG figures for report and presentation
-outputs/latest/         Local curated current outputs and manifests
-local_archive/          Local ignored archive of old phase outputs/docs/scripts
+raw Wyscout events -> player-team-season snapshots -> frozen archetypes -> team-season composition -> team-success model
 ```
 
-Large datasets and generated intermediates are intentionally kept out of Git.
+The stable method uses 18 frozen Wyscout outfield archetypes. Goalkeepers are handled separately with a small two-archetype extension. StatsBomb, FBref, action-value/xT, counterfactuals, and value-data tooling are validation or future-work material, not replacements for the main method.
+
+## GitHub-Facing Structure
+
+```text
+src/                          Core Python modules
+scripts/                      Reproducible pipeline, plotting, audit, and cleanup scripts
+tests/core/                   Default GitHub-ready tests
+docs/                         Final/core documentation
+outputs/final_plots/          Main figure package: PNG, PDF, SVG, and presentation PNGs
+outputs/latest/README_LATEST.md
+outputs/latest/manifests/     Current metadata and stable metric snapshot
+outputs/deliverables/manifests/
+local_archive/                Local-only ignored archive, not part of GitHub
+```
+
+Raw data, external downloads, processed data, notebooks, old phase outputs, local archives, and historical tests are intentionally excluded from Git.
+
+## Final Figures
+
+Use `outputs/final_plots/` as the single source of truth for report and presentation figures:
+
+- `outputs/final_plots/png/`
+- `outputs/final_plots/pdf/`
+- `outputs/final_plots/svg/`
+- `outputs/final_plots/presentation/`
+- `outputs/final_plots/manifest.csv`
+
+`outputs/latest/` is kept only for `README_LATEST.md` and manifests. `outputs/deliverables/` is kept only for manifests.
 
 ## Setup
 
@@ -52,28 +62,16 @@ Optional branches may require packages listed in `requirements-optional.txt`.
 python -m pytest -q
 ```
 
-The default suite runs `tests/core/`. It verifies that the frozen Wyscout table still has 1,971 player snapshots, 18 outfield archetypes, the accepted stable team-model metric, final plots, manifests, and Git ignore policy.
+The default suite runs `tests/core/` and checks the frozen Wyscout row count, frozen archetype count, stable RF LOGO R2, final plot package, README wording, and Git ignore policy.
 
-## Reproduce Final Outputs
+## Reproduction Note
 
-Inspect the stable reproduction plan:
+The slim GitHub repository does not include raw, external, or processed datasets. Locally, with the data folders present, inspect the stable reproduction plan with:
 
 ```bash
 python scripts/99_reproduce_final_outputs.py --dry-run
 ```
 
-The clean everyday figure folder is:
-
-```text
-outputs/final_plots/
-```
-
-`outputs/final_plots/` is prebuilt for the GitHub-ready project. Regenerating it from scratch requires the local processed data and some archived intermediate outputs.
-
-## What Is Not Included In Git
-
-The repository excludes raw/downloaded data, processed data, archives, experimental generated outputs, cache files, and local virtual environments. See `.gitignore` and `docs/pre_github_cleanup/GITHUB_REPO_POLICY.md`.
-
 ## Limitations
 
-Archetype labels are human interpretations of unsupervised clusters. Team-success modelling uses a small team-season sample and should be read as association, not causal proof. StatsBomb and FBref are useful validation/support sources, but they do not replace the stable Wyscout training source.
+The results are associative, not causal. Archetype names are human interpretations of unsupervised clusters. Team-success modelling uses a small team-season sample and should not be read as a transfer guarantee or betting model. No betting or odds data are used.

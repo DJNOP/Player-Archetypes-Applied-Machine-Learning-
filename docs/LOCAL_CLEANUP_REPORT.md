@@ -1,16 +1,24 @@
 # Local Cleanup Report
 
-Files and folders were moved into `local_archive/`; nothing was deleted permanently.
+The pre-GitHub local cleanup moved old development artifacts into `local_archive/`. Nothing was permanently deleted.
 
-## Outputs
+## What Was Moved
 
-Moved rows: 26.
+- Old generated output folders
+- Old phase-specific documentation
+- Old experimental scripts
+- Optional source modules used only by archived branches
+- Historical phase tests
 
-## Docs
+## Current GitHub-Facing Outputs
 
-Moved rows: 62.
+- `outputs/final_plots/`: final report and presentation figures
+- `outputs/latest/README_LATEST.md`: short metadata note
+- `outputs/latest/manifests/`: current manifests and stable metric snapshot
+- `outputs/deliverables/manifests/`: legacy deliverables metadata only
 
-## Scripts
+## Local-Only Material
 
-Moved rows: 144.
+`local_archive/` is ignored by Git. It is useful only if you want to inspect old phase branches locally.
 
+The GitHub repository intentionally excludes raw datasets, processed data, old phase outputs, notebooks, local archives, and historical tests.

@@ -74,6 +74,7 @@ Thumbs.db
 local_archive/
 notebooks/
 tests/historical/
+tests/fixtures/
 docs/deliverables/archive_phase155/
 outputs/final_plots/archive/
 outputs/latest/archive_phase155/

@@ -1,46 +1,44 @@
 # Project Navigation
 
-## Final Deliverables
+This is the GitHub-facing layout after the local cleanup.
 
-Use `outputs/deliverables/` as the clean final package.
+## Use These Folders
 
-- `outputs/deliverables/main_report/`: report figures, tables, LaTeX tables, captions, and core report docs.
-- `outputs/deliverables/presentation/`: slide-friendly figures and a few backup tables.
-- `outputs/deliverables/appendix/`: selected appendix figures, tables, and reports.
-- `outputs/deliverables/project_audit/`: inventory, archive plan, and cleanup audit.
-- `outputs/deliverables/manifests/deliverables_manifest.csv`: source-to-destination manifest.
+- `outputs/final_plots/`: main report and presentation figures.
+- `outputs/final_plots/png/`: PNG exports for reports, notebooks, and GitHub browsing.
+- `outputs/final_plots/pdf/`: PDF exports for the written report.
+- `outputs/final_plots/presentation/`: slide-ready PNGs.
+- `outputs/final_plots/manifest.csv`: figure descriptions and intended use.
+- `outputs/latest/README_LATEST.md`: short note on current metadata.
+- `outputs/latest/manifests/`: current manifests and stable metric snapshot.
+- `outputs/deliverables/manifests/`: legacy deliverables metadata only.
+- `docs/WHAT_TO_USE_FOR_REPORT.md`: report figure shortlist.
+- `docs/WHAT_TO_USE_FOR_PRESENTATION.md`: slide-order guide.
 
-## Folders To Use
+## Local-Only Folders
 
-- `outputs/report_ready/`: source package for polished report-ready assets.
-- `outputs/final_report/`: stable final-report package and appendix package.
-- `docs/WHAT_TO_USE_FOR_REPORT.md`: report asset shortlist.
-- `docs/WHAT_TO_USE_FOR_PRESENTATION.md`: presentation asset shortlist.
+- `data/raw/`, `data/external/`, and `data/processed/` are local and ignored.
+- `local_archive/` is local and ignored. It may contain old phase outputs, old docs, historical scripts, and historical tests if available.
+- `tests/historical/` is local/ignored and not part of the default GitHub test suite.
 
-## Experimental Folders
+## What Not To Expect In GitHub
 
-Deep dives, rich-feature branches, action-value branches, counterfactual branches, StatsBomb validation, and value-data ingestion outputs are experimental or appendix material. Selected assets are copied into `outputs/deliverables/`; use the original folders only when debugging or extending a branch.
+The GitHub repository intentionally does not include raw datasets, processed data, old experimental output folders, notebooks, or local archives.
 
-## Data Folders Not To Touch
+## Reproduction And Tests
 
-Do not delete or manually rewrite:
+Run the default GitHub-ready tests:
 
-- `data/raw/`
-- `data/external/`
-- `data/processed/`
+```bash
+python -m pytest -q
+```
 
-These hold raw, sourced, and processed datasets needed for reproducibility.
-
-## Reproduction Scripts
-
-Use:
+If the local data folders are present, inspect the stable reproduction plan:
 
 ```bash
 python scripts/99_reproduce_final_outputs.py --dry-run
 ```
 
-Use Phase 15 cleanup scripts to refresh deliverables, not to rerun modelling.
+## Main Method Reminder
 
-## Appendix/Future-Work Scripts
-
-Scripts for rich features, action value, counterfactuals, StatsBomb expansion, and value-data ingestion are appendix or future-work tools. They should not become dependencies of the stable report unless a new decision phase explicitly promotes them.
+The main method remains the frozen 18-archetype Wyscout outfield system. StatsBomb, FBref, action-value/xT, value-data tooling, and counterfactual team-building are validation or future-work material.

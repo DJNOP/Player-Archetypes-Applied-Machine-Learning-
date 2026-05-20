@@ -1,39 +1,39 @@
-# What To Use For Presentation
+# What To Use For The Presentation
 
-## Best Presentation Figures
+Use `outputs/final_plots/presentation/` for slide-ready PNGs.
 
-Use `outputs/deliverables/presentation/figures/`.
+## 20-Slide Visual Order
 
-Recommended 8 to 10 figures:
+1. `slide01_data_usage`
+2. `slide02_pipeline`
+3. `slide03_dataset_overview`
+4. `slide04_competition_coverage`
+5. `slide05_role_group_distribution`
+6. `slide06_named_player_archetypes`
+7. `slide07_frozen_archetypes_named_snapshots`
+8. `slide08_archetype_feature_matrix`
+9. `slide09_representative_archetypes`
+10. `slide10_goalkeeper_summary`
+11. `slide11_formation_fit`
+12. `slide12_squad_template_balance`
+13. `slide13_stable_team_composition_features`
+14. `slide14_model_beats_baseline`
+15. `slide15_predicted_vs_actual_team_success`
+16. `slide16_top_bottom_archetype_differences`
+17. `slide17_feature_families`
+18. `slide18_statsbomb_validation`
+19. `slide19_action_value_model_comparison`
+20. `slide20_xt_grid_action_value`
 
-- Pipeline overview
-- Archetype feature heatmap
-- Archetype embedding overview
-- Named-player PCA v3
-- Team-success model performance
-- Predicted vs actual team success
-- Squad template comparison
-- Enhanced StatsBomb named-player validation
-- Action-value xT heatmap
-- Role-taxonomy map
+## Short Story
 
-## Suggested Slide Order
+- Start with how raw event rows become player snapshots.
+- Show the pipeline before the model.
+- Use named players to make archetypes intuitive.
+- Move from player archetypes to team composition.
+- Show that the team model beats the baseline.
+- End with validation, limitations, and future work.
 
-1. Question and motivation
-2. Data and pipeline
-3. Stable Wyscout archetypes
-4. Named-player interpretation
-5. Team composition and success model
-6. Robustness and limitations
-7. Squad template and formation fit
-8. External validation and appendix extensions
-9. What did not replace the main method
-10. Conclusion and future work
+## What Not To Show By Default
 
-## Named-Player Visuals
-
-Use named-player PCA and enhanced StatsBomb validation plots for interpretation. These are presentation aids, not a substitute for the quantitative robustness checks.
-
-## What Not To Show
-
-Avoid showing full experimental grids, all feature-noise tables, raw counterfactual outputs, or low-confidence value-data branches in the main presentation. Keep them as backup material.
+Do not show old phase artifacts, archived experiment folders, full audit tables, or local value-data infrastructure unless answering a specific appendix question.
