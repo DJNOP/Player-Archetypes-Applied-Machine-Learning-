@@ -1,0 +1,10 @@
+choice_or_challenge,decision,reason,where_handled
+Use Wyscout as the main data source,Keep Wyscout as the validated main method.,It starts from open event data and supports consistent outfield feature engineering.,Final method docs and final Wyscout outfield outputs.
+Aggregate raw events before modelling,Use player-team-season/player-team-competition snapshots.,"The modelling unit is a player context, not a single action row.","Raw event example, data pipeline, data inventory table."
+Freeze 18 outfield archetypes,Do not change the final labels.,"The report needs a stable, interpretable role taxonomy.","Archetype centre map, feature matrix, archetype summary table."
+Exclude goalkeepers from the main story,Remove goalkeeper plots and docs from final visible outputs.,Public Wyscout data lacks enough shot-stopping and goalkeeper-context detail.,Final docs explain the exclusion.
+Exclude xT/action-value from the main story,Keep action-value work out of final visible outputs.,"It is a useful appendix idea, but it distracts from the core archetype pipeline.",Final choices and limitations docs.
+Exclude StatsBomb validation from the main story,Do not include StatsBomb figures in final visible outputs.,"It is external validation, while the final claim is deliberately Wyscout-only.",Final choices and limitations docs.
+Exclude Superliga/Sportmonks from the main story,Keep it as a separate extension/case study.,"Diagnostics showed strong provider/domain shift, so direct pooling would be weak.",Final choices and limitations docs.
+Interpret team-success model carefully,Frame results as associations.,"Team composition features can explain patterns, but they do not prove transfer or coaching causality.","Claims and limitations, report/presentation wording."
+Formation fit,Optional support only.,"It is a role-slot diagnostic, not a tactical or coaching model.",Optional fig13 and final plot selection.

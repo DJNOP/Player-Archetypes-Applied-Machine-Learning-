@@ -1,0 +1,8 @@
+raw_file,competition,season,row_unit,file_size_mb,sampled_for_examples,exact_event_count_if_sampled,typical_columns
+data/external/wyscout/events/events_England.json,Premier League,2017/18,one event/action,180.14,False,,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod
+data/external/wyscout/events/events_European_Championship.json,Euro,2016,one event/action,21.89,False,,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod
+data/external/wyscout/events/events_France.json,Ligue 1,2017/18,one event/action,177.74,False,,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod
+data/external/wyscout/events/events_Germany.json,Bundesliga,2017/18,one event/action,145.83,False,,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod
+data/external/wyscout/events/events_Italy.json,Serie A,2017/18,one event/action,181.72,False,,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod
+data/external/wyscout/events/events_Spain.json,La Liga,2017/18,one event/action,175.63,False,,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,one event/action,28.59,True,101759.0,eventId; matchId; teamId; playerId; eventName; subEventName; tags; positions; eventSec; matchPeriod

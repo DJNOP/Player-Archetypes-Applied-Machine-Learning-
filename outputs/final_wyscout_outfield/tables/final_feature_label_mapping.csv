@@ -1,0 +1,70 @@
+feature,clean_label,label_note
+archetype_diversity_shannon,Archetype diversity,Clean plotting label; exact feature name retained for reproducibility.
+attacker_minutes_share,Attacker minutes share,Clean plotting label; exact feature name retained for reproducibility.
+attacker_player_count,Attacker player count,Clean plotting label; exact feature name retained for reproducibility.
+centre_back_share,Centre back share,Clean plotting label; exact feature name retained for reproducibility.
+count_advanced_creative_midfielder,Advanced creative midfielder count,Clean plotting label; exact feature name retained for reproducibility.
+count_combative_box_to_box_midfielder,Combative box to box midfielder count,Clean plotting label; exact feature name retained for reproducibility.
+count_conservative_long_ball_fullback,Conservative long ball fullback count,Clean plotting label; exact feature name retained for reproducibility.
+count_creative_inside_forward,Creative inside forward count,Clean plotting label; exact feature name retained for reproducibility.
+count_creative_shooting_forward,Creative shooting forward count,Clean plotting label; exact feature name retained for reproducibility.
+count_crossing_chance_creation_fullback,Crossing creator fullback count,Clean plotting label; exact feature name retained for reproducibility.
+count_defensive_possession_midfielder,Defensive possession midfielder count,Clean plotting label; exact feature name retained for reproducibility.
+count_duel_heavy_target_striker,Duel heavy target striker count,Clean plotting label; exact feature name retained for reproducibility.
+count_duel_heavy_wide_forward,Duel heavy wide forward count,Clean plotting label; exact feature name retained for reproducibility.
+count_high_pressure_shooting_forward,High pressure shooting forward count,Clean plotting label; exact feature name retained for reproducibility.
+count_high_volume_possession_progressor,Possession progressor count,Clean plotting label; exact feature name retained for reproducibility.
+count_long_ball_aerial_stopper,Long ball aerial stopper count,Clean plotting label; exact feature name retained for reproducibility.
+count_possession_fullback,Possession fullback count,Clean plotting label; exact feature name retained for reproducibility.
+count_secure_possession_centre_back,Secure possession centre back count,Clean plotting label; exact feature name retained for reproducibility.
+count_shot_heavy_central_finisher,Central finisher count,Clean plotting label; exact feature name retained for reproducibility.
+count_wide_crossing_midfielder,Wide crossing midfielder count,Clean plotting label; exact feature name retained for reproducibility.
+creative_attacker_share,Creative attacker share,Clean plotting label; exact feature name retained for reproducibility.
+defender_minutes_share,Defender minutes share,Clean plotting label; exact feature name retained for reproducibility.
+defender_player_count,Defender player count,Clean plotting label; exact feature name retained for reproducibility.
+fullback_share,Fullback share,Clean plotting label; exact feature name retained for reproducibility.
+midfielder_minutes_share,Midfielder minutes share,Clean plotting label; exact feature name retained for reproducibility.
+midfielder_player_count,Midfielder player count,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_advanced_creative_midfielder,Advanced creative midfielder minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_ball_winning_holding_midfielder,Ball winning holding midfielder minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_ball_winning_wide_defender,Ball winning wide defender minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_combative_box_to_box_midfielder,Combative box to box midfielder minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_conservative_long_ball_fullback,Conservative long ball fullback minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_creative_inside_forward,Creative inside forward minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_creative_shooting_forward,Creative shooting forward minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_crossing_chance_creation_fullback,Crossing creator fullback minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_defensive_possession_midfielder,Defensive possession midfielder minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_duel_heavy_target_striker,Duel heavy target striker minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_duel_heavy_wide_forward,Duel heavy wide forward minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_high_pressure_shooting_forward,High pressure shooting forward minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_high_volume_possession_progressor,Possession progressor minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_long_ball_aerial_stopper,Long ball aerial stopper minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_possession_fullback,Possession fullback minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_secure_possession_centre_back,Secure possession centre back minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_shot_heavy_central_finisher,Central finisher minutes share,Clean plotting label; exact feature name retained for reproducibility.
+minutes_share_wide_crossing_midfielder,Wide crossing midfielder minutes share,Clean plotting label; exact feature name retained for reproducibility.
+players_450_plus,Players 450 plus,Clean plotting label; exact feature name retained for reproducibility.
+players_900_plus,Players 900 plus,Clean plotting label; exact feature name retained for reproducibility.
+players_with_archetype,Players with archetype,Clean plotting label; exact feature name retained for reproducibility.
+possession_progressor_share,Possession progressor share,Clean plotting label; exact feature name retained for reproducibility.
+share_advanced_creative_midfielder,Advanced creative midfielder share,Clean plotting label; exact feature name retained for reproducibility.
+share_combative_box_to_box_midfielder,Combative box to box midfielder share,Clean plotting label; exact feature name retained for reproducibility.
+share_conservative_long_ball_fullback,Conservative long ball fullback share,Clean plotting label; exact feature name retained for reproducibility.
+share_creative_inside_forward,Creative inside forward share,Clean plotting label; exact feature name retained for reproducibility.
+share_creative_shooting_forward,Creative shooting forward share,Clean plotting label; exact feature name retained for reproducibility.
+share_crossing_chance_creation_fullback,Crossing creator fullback share,Clean plotting label; exact feature name retained for reproducibility.
+share_defensive_possession_midfielder,Defensive possession midfielder share,Clean plotting label; exact feature name retained for reproducibility.
+share_duel_heavy_target_striker,Duel heavy target striker share,Clean plotting label; exact feature name retained for reproducibility.
+share_duel_heavy_wide_forward,Duel heavy wide forward share,Clean plotting label; exact feature name retained for reproducibility.
+share_high_pressure_shooting_forward,High pressure shooting forward share,Clean plotting label; exact feature name retained for reproducibility.
+share_high_volume_possession_progressor,Possession progressor share,Clean plotting label; exact feature name retained for reproducibility.
+share_long_ball_aerial_stopper,Long ball aerial stopper share,Clean plotting label; exact feature name retained for reproducibility.
+share_possession_fullback,Possession fullback share,Clean plotting label; exact feature name retained for reproducibility.
+share_secure_possession_centre_back,Secure possession centre back share,Clean plotting label; exact feature name retained for reproducibility.
+share_shot_heavy_central_finisher,Central finisher share,Clean plotting label; exact feature name retained for reproducibility.
+share_wide_crossing_midfielder,Wide crossing midfielder share,Clean plotting label; exact feature name retained for reproducibility.
+striker_finisher_share,Striker finisher share,Clean plotting label; exact feature name retained for reproducibility.
+top_11_minutes_share,Archetype 11 minutes share,Clean plotting label; exact feature name retained for reproducibility.
+top_15_minutes_share,Archetype 15 minutes share,Clean plotting label; exact feature name retained for reproducibility.
+total_archetype_minutes,Total archetype minutes,Clean plotting label; exact feature name retained for reproducibility.
+wide_creator_share,Wide creator share,Clean plotting label; exact feature name retained for reproducibility.

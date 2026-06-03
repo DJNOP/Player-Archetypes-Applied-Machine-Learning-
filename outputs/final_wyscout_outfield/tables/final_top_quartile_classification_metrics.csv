@@ -1,0 +1,2 @@
+task,score_source,positive_definition,rows,positive_rows,negative_rows,roc_auc,note
+top_quartile_team_season_auxiliary,Random Forest regression predictions,actual points_per_match >= 1.615,98,25,73,0.9008219178082192,Auxiliary only; main task remains regression.

@@ -1,0 +1,19 @@
+archetype,role_group,snapshots,median_minutes,top_features
+Creative inside forward,attacker,27,1696.5,creative activity p90; assists per90; offensive duel share
+Creative shooting forward,attacker,72,2049.7,shots per90; shooting intensity; goals per90
+Duel-heavy target striker,attacker,125,1324.3,duels per90; shooting intensity; shots per90
+Duel-heavy wide forward,attacker,54,1101.7,duels per90; crossing intensity; duels won per90
+High-pressure shooting forward,attacker,57,1726.0,duels per90; offensive duel share; shots per90
+Shot-heavy central finisher,attacker,112,1315.8,shooting intensity; goals per90; shots per90
+Ball-winning wide defender,defender,102,1777.0,defensive activity p90; ball winning p90; tackles per90
+Conservative long-ball fullback,defender,94,1630.6,defensive duel share; long passes per90; clearances per90
+Crossing chance-creation fullback,defender,96,1730.1,crossing intensity; key passes per90; creative activity p90
+Long-ball aerial stopper,defender,202,2054.3,clearances per90; long passes per90; interceptions per90
+Possession fullback,defender,97,1724.0,passes per90; accurate passes per90; total actions per90
+Secure possession centre back,defender,178,1859.0,pass accuracy; clearances per90; duel win rate
+Advanced creative midfielder,midfielder,110,1692.0,creative activity p90; offensive duel share; key passes per90
+Ball-winning holding midfielder,midfielder,80,1678.9,defensive activity p90; defensive duel share; ball winning p90
+Combative box-to-box midfielder,midfielder,127,1413.6,duels per90; offensive duel share; goal conversion
+Defensive possession midfielder,midfielder,239,1687.5,defensive activity p90; accurate passes per90; pass accuracy
+High-volume possession progressor,midfielder,98,1629.5,accurate passes per90; passes per90; offensive duel share
+Wide crossing midfielder,midfielder,101,1694.5,crossing intensity; key passes per90; creative activity p90

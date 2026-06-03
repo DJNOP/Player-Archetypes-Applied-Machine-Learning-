@@ -1,0 +1,16 @@
+filename,suggested_slide,presentation_path,plot_title,why_use_it
+fig01_data_pipeline.png,Main 1,outputs/final_wyscout_outfield/presentation_clean/fig01_data_pipeline.png,Final Wyscout outfield pipeline,Start with the main workflow.
+fig_raw_event_data_example.png,Main 2,outputs/final_wyscout_outfield/presentation_clean/fig_raw_event_data_example.png,Raw event data example,Show that Wyscout begins as action/event rows.
+fig02_wyscout_data_overview.png,Main 3,outputs/final_wyscout_outfield/presentation_clean/fig02_wyscout_data_overview.png,Wyscout outfield data overview,Explain the scale of the final outfield data.
+fig05_named_player_archetype_map.png,Main 4,outputs/final_wyscout_outfield/presentation_clean/fig05_named_player_archetype_map.png,Named player archetype map,Use familiar names to make the PCA map intuitive.
+fig07b_archetype_feature_matrix_simplified.png,Main 5,outputs/final_wyscout_outfield/presentation_clean/fig07b_archetype_feature_matrix_simplified.png,Simplified archetype feature matrix,Use the simplified matrix for readable role profiles.
+fig08_model_performance.png,Main 6,outputs/final_wyscout_outfield/presentation_clean/fig08_model_performance.png,Model performance,Show that the model beats a mean baseline.
+fig09_predicted_vs_actual_team_success.png,Main 7,outputs/final_wyscout_outfield/presentation_clean/fig09_predicted_vs_actual_team_success.png,Predicted vs actual team success,Show team-season prediction diagnostics.
+fig14_null_model_validation.png,Main 8,outputs/final_wyscout_outfield/presentation_clean/fig14_null_model_validation.png,Model performance versus random target,Show the regression model against a permuted-target null check.
+fig10_top_bottom_archetype_differences.png,Main 9,outputs/final_wyscout_outfield/presentation_clean/fig10_top_bottom_archetype_differences.png,Top vs bottom archetype differences,Show composition differences between stronger and weaker teams.
+fig11_team_composition_feature_importance.png,Main 10,outputs/final_wyscout_outfield/presentation_clean/fig11_team_composition_feature_importance.png,Team-composition feature importance,Show which composition features the model uses.
+fig06_archetype_centres_map.png,Optional,outputs/final_wyscout_outfield/presentation_clean/fig06_archetype_centres_map.png,Archetype centres map,Use numbered centres plus the centre-label table if the audience needs all archetypes.
+fig12_squad_template_balance.png,Optional,outputs/final_wyscout_outfield/presentation_clean/fig12_squad_template_balance.png,Squad-template balance,Translate findings into a simple squad-balance view.
+fig13_formation_role_slot_fit.png,Optional,outputs/final_wyscout_outfield/presentation_clean/fig13_formation_role_slot_fit.png,Formation role-slot fit,Use only if there is time for the role-slot diagnostic.
+fig15_residual_diagnostics.png,Optional validation,outputs/final_wyscout_outfield/presentation_clean/fig15_residual_diagnostics.png,Residual diagnostics,Show where the regression model over- and under-predicts.
+fig16_top_quartile_roc_curve.png,Optional auxiliary,outputs/final_wyscout_outfield/presentation_clean/fig16_top_quartile_roc_curve.png,Auxiliary top-team classification check,Auxiliary only after converting the regression task to top-quarter classification.

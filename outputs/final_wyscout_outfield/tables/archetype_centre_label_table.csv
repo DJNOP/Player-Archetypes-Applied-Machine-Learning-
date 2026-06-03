@@ -1,0 +1,19 @@
+centre_number,short_label,final_manual_label,role_group
+1,central finisher,Shot-heavy central finisher,attacker
+2,creative forward,Creative shooting forward,attacker
+3,duel wide forward,Duel-heavy wide forward,attacker
+4,inside forward,Creative inside forward,attacker
+5,pressing forward,High-pressure shooting forward,attacker
+6,target striker,Duel-heavy target striker,attacker
+7,advanced creator,Advanced creative midfielder,midfielder
+8,box-to-box mid,Combative box-to-box midfielder,midfielder
+9,defensive possession mid,Defensive possession midfielder,midfielder
+10,holding ball-winner,Ball-winning holding midfielder,midfielder
+11,possession progressor,High-volume possession progressor,midfielder
+12,wide crossing mid,Wide crossing midfielder,midfielder
+13,aerial stopper,Long-ball aerial stopper,defender
+14,ball-winning FB,Ball-winning wide defender,defender
+15,crossing FB,Crossing chance-creation fullback,defender
+16,long-ball FB,Conservative long-ball fullback,defender
+17,possession FB,Possession fullback,defender
+18,secure CB,Secure possession centre back,defender

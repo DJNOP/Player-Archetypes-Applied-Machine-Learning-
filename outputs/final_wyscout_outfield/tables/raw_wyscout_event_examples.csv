@@ -1,0 +1,8 @@
+source_file,competition,season,match_id,team,player,event_type,subevent_type,minute,match_period,start_x_0_100,start_y_0_100,tag_ids,raw_row_unit
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2057958,Russia,Y. Gazinskiy,Pass,Simple pass,8,1H,61,97,2001;1802,one event/action
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2057996,Senegal,M. Niang,Shot,Shot,18,1H,88,34,1901;401;201;1210;1802,one event/action
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2057954,Russia,F. Smolov,Duel,Ground loose ball duel,28,1H,70,24,701;1802,one event/action
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2057964,Portugal,Cédric Soares,Free Kick,Throw in,38,1H,69,100,1801,one event/action
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2057979,Costa Rica,D. Guzmán,Foul,Foul,52,2H,50,42,,one event/action
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2058012,Russia,S. Ignashevich,Others on the ball,Touch,64,2H,9,41,1401,one event/action
+data/external/wyscout/events/events_World_Cup.json,World Cup,2018,2057977,Croatia,L. Kalinić,Save attempt,Save attempt,76,2H,100,100,1203;1801,one event/action

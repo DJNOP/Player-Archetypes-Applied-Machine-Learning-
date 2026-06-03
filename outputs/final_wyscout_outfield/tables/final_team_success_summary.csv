@@ -1,0 +1,4 @@
+item,value,interpretation
+Largest positive top-vs-bottom archetype differences,Secure possession centre back minutes share; Possession fullback minutes share; Creative shooting forward minutes share,More common in top-quarter team snapshots.
+Largest model composition features,Possession fullback share; Possession progressor share; Possession fullback minutes share,Most used by the Random Forest model.
+Largest prediction residuals,Wolfsburg (Bundesliga 2017/18); Las Palmas (La Liga 2017/18); Atlético Madrid (La Liga 2017/18),Diagnostic outliers only.

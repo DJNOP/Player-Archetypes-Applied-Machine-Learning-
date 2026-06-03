@@ -1,39 +1,28 @@
-# What To Use For The Presentation
+# What To Use For Presentation
 
-Use `outputs/final_plots/presentation/` for slide-ready PNGs.
+Use `outputs/final_wyscout_outfield/presentation_clean/`.
 
-## 20-Slide Visual Order
+Recommended main sequence:
 
-1. `slide01_data_usage`
-2. `slide02_pipeline`
-3. `slide03_dataset_overview`
-4. `slide04_competition_coverage`
-5. `slide05_role_group_distribution`
-6. `slide06_named_player_archetypes`
-7. `slide07_frozen_archetypes_named_snapshots`
-8. `slide08_archetype_feature_matrix`
-9. `slide09_representative_archetypes`
-10. `slide10_goalkeeper_summary`
-11. `slide11_formation_fit`
-12. `slide12_squad_template_balance`
-13. `slide13_stable_team_composition_features`
-14. `slide14_model_beats_baseline`
-15. `slide15_predicted_vs_actual_team_success`
-16. `slide16_top_bottom_archetype_differences`
-17. `slide17_feature_families`
-18. `slide18_statsbomb_validation`
-19. `slide19_action_value_model_comparison`
-20. `slide20_xt_grid_action_value`
+1. `fig01_data_pipeline`
+2. `fig_raw_event_data_example`
+3. `fig02_wyscout_data_overview`
+4. `fig05_named_player_archetype_map`
+5. `fig07b_archetype_feature_matrix_simplified`
+6. `fig08_model_performance`
+7. `fig09_predicted_vs_actual_team_success`
+8. `fig14_null_model_validation`
+9. `fig10_top_bottom_archetype_differences`
+10. `fig11_team_composition_feature_importance`
 
-## Short Story
+Optional support:
 
-- Start with how raw event rows become player snapshots.
-- Show the pipeline before the model.
-- Use named players to make archetypes intuitive.
-- Move from player archetypes to team composition.
-- Show that the team model beats the baseline.
-- End with validation, limitations, and future work.
+- `fig06_archetype_centres_map`
+- `fig12_squad_template_balance`
+- `fig13_formation_role_slot_fit`
+- `fig15_residual_diagnostics`
+- `fig16_top_quartile_roc_curve`
 
-## What Not To Show By Default
+`fig16_top_quartile_roc_curve` is auxiliary only: the main task is regression, and ROC is valid only after converting points per match into top-quarter versus non-top-quarter team seasons.
 
-Do not show old phase artifacts, archived experiment folders, full audit tables, or local value-data infrastructure unless answering a specific appendix question.
+Avoid goalkeeper, xT/action-value, StatsBomb, Superliga, domain-shift, source-classifier, and combined-data plots in the main talk.

@@ -1,54 +1,25 @@
-# What To Use For The Report
+# What To Use For Report
 
-Use `outputs/final_plots/` as the figure source.
+Use `outputs/final_wyscout_outfield/png/` and `outputs/final_wyscout_outfield/pdf/`.
 
-## Figure Folders
+Manifest: `outputs/final_wyscout_outfield/manifests/final_wyscout_outfield_manifest.csv`.
 
-- PNG: `outputs/final_plots/png/`
-- PDF: `outputs/final_plots/pdf/`
-- Manifest: `outputs/final_plots/manifest.csv`
+Primary report figures:
 
-## Clean Figure Set
+- `fig01_data_pipeline`
+- `fig_raw_event_data_example`
+- `fig02_wyscout_data_overview`
+- `fig03_competition_coverage`
+- `fig04_role_group_distribution`
+- `fig05_named_player_archetype_map`
+- `fig06_archetype_centres_map`
+- `fig07_archetype_feature_matrix`
+- `fig08_model_performance`
+- `fig09_predicted_vs_actual_team_success`
+- `fig10_top_bottom_archetype_differences`
+- `fig11_team_composition_feature_importance`
+- `fig12_squad_template_balance`
+- `fig14_null_model_validation`
+- `fig15_residual_diagnostics`
 
-Use these 20 final plot names. PNG and PDF versions share the same stems.
-
-1. `slide01_data_usage`
-2. `slide02_pipeline`
-3. `slide03_dataset_overview`
-4. `slide04_competition_coverage`
-5. `slide05_role_group_distribution`
-6. `slide06_named_player_archetypes`
-7. `slide07_frozen_archetypes_named_snapshots`
-8. `slide08_archetype_feature_matrix`
-9. `slide09_representative_archetypes`
-10. `slide10_goalkeeper_summary`
-11. `slide11_formation_fit`
-12. `slide12_squad_template_balance`
-13. `slide13_stable_team_composition_features`
-14. `slide14_model_beats_baseline`
-15. `slide15_predicted_vs_actual_team_success`
-16. `slide16_top_bottom_archetype_differences`
-17. `slide17_feature_families`
-18. `slide18_statsbomb_validation`
-19. `slide19_action_value_model_comparison`
-20. `slide20_xt_grid_action_value`
-
-## Suggested Report Sections
-
-- Data and pipeline: slides 01-05
-- Player archetypes: slides 06-09
-- Goalkeepers, squad, and tactics: slides 10-12
-- Team-success modelling: slides 13-17
-- Appendix validation/future work: slides 18-20
-
-## Key Tables And Metadata
-
-- `outputs/latest/manifests/stable_metrics_snapshot.csv`
-- `outputs/latest/manifests/latest_curated_manifest.csv`
-- `outputs/deliverables/manifests/deliverables_manifest.csv`
-- `outputs/final_plots/archetype_matrix_role_metadata.csv`
-- `outputs/final_plots/label_placement_report.csv`
-
-## Caveat
-
-The report should describe team-success results as associations, not causal proof. Player labels refer to player-team-season snapshots, not whole-career identities.
+Use `fig07b_archetype_feature_matrix_simplified` in the presentation rather than the full report matrix. Use `fig16_top_quartile_roc_curve` only as an auxiliary appendix check because ROC requires converting the regression target into a top-quarter label.
